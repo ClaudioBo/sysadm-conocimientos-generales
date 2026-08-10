@@ -1,5 +1,5 @@
 # Aumentar disco de VM principal de Proxmox
-
+## En caso de ser un filesystem sencillo/plano
 1. Expandir partición
 ```rb
 growpart /dev/sda 2
@@ -7,6 +7,19 @@ growpart /dev/sda 2
 2. Utilizar el espacio nuevo
 ```rb
 resize2fs /dev/sda2
+```
+## En caso de pertenecer en un LVM
+1. Expandir partición
+```rb
+growpart /dev/sda 2
+```
+2. Expandir la particion fisica del LVM
+```rb
+sudo pvresize /dev/sda3
+```
+3. Expandir la particion logica del LVM y expandir el filesystem
+```rb
+sudo lvextend -l +100%FREE -r /dev/mapper/ubuntu--vg-ubuntu--lv
 ```
 
 # Aumentar disco de VM secundario de Proxmox
