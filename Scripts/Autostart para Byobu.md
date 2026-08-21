@@ -7,8 +7,8 @@
 ## Script
 ```bash
 #!/bin/bash -l
-export TERM=screen-256color
-export BYOBU_TERM=screen-256color
+export TERM=tmux-256color
+export BYOBU_TERM=tmux-256color
 
 # A la berga todo byobu
 tmux kill-server
