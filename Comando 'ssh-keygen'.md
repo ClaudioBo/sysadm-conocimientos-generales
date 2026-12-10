@@ -1,11 +1,11 @@
 # Generacion de llaves SSH
 ```bash
-ssh-keygen -t rsa -b 4096
+ssh-keygen -t ed25519
 
 # se puede agregar un comentario
-ssh-keygen -t rsa -b 4096 -C "hola jaja"
+ssh-keygen -t ed25519 -C "hola jaja"
 # otro ejemplo
-ssh-keygen -t rsa -b 4096 -C "micorreo@gmail.com"
+ssh-keygen -t ed25519 -C "micorreo@gmail.com"
 ```
 > Opcional: poner contraseña para que al momento de acceder la pida.
 
